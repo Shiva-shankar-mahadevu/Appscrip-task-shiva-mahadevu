@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- SEO basics -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men's Fashion Store | Product Listing Page</title>
+  <meta
+    name="description"
+    content="Shop men's fashion including t-shirts, shirts, and accessories. Discover curated styles at great prices in INR."
+  />
+
+  <!-- Open Graph (optional but good for SEO) -->
+  <meta property="og:title" content="Men's Fashion Store | Product Listing Page" />
+  <meta
+    property="og:description"
+    content="Browse trending men's fashion with prices in INR. Responsive product listing page."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Simple CSS (no frameworks) -->
+  <style>
+    :root {
+      --bg-body: #f5f5f5;
+      --bg-card: #ffffff;
+      --accent: #ff6b35;
+      --accent-soft: #ffe4d7;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --border-soft: #e5e7eb;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --transition-fast: 0.2s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #ffffff;
+      box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3f4f6;
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .pill {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-sub);
+      background: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+    }
+
+    .main-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* Breadcrumb + title */
+    .breadcrumb {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb span + span::before {
+      content: "›";
+      margin: 0 4px;
+      color: #9ca3af;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .subheading {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    /* Filters (sidebar) */
+    aside {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 18px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 72px;
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .filter-header h2 {
+      font-size: 1rem;
+    }
+
+    .filter-section {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .filter-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .filter-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .price-range {
+      display: flex;
+      gap: 8px;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .price-range input {
+      width: 50%;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+    }
+
+    /* Product list area */
+    .content-header {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .select {
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      background: #fff;
+    }
+
+    .results-count {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background: #f3f4f6;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+    }
+
+    .tag-pill {
+      background: var(--accent-soft);
+      color: #b45309;
+    }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-image-wrapper {
+      background: #f9fafb;
+      border-radius: var(--radius-md);
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent-soft);
+      color: #b45309;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .wishlist {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9ca3af;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .rating-badge {
+      background: #ecfdf5;
+      color: #15803d;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .mrp {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .discount {
+      font-size: 0.8rem;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .size-pill {
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .add-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #111827;
+      color: #ffffff;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-add:hover {
+      background: #000;
+      transform: translateY(-1px);
+    }
+
+    .delivery {
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    footer {
+      padding: 16px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-inner {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .search-bar {
+        order: 3;
+        width: 100%;
+      }
+
+      .header-right {
+        margin-left: 0;
+      }
+
+      .main-inner {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        order: 2;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      main {
+        padding: 12px;
+      }
+    }
+  </style>
+
+  <!-- Basic schema.org for product listing (SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Men's T-Shirts & Shirts",
+      "itemListElement": [
+        {
+          "@type": "Product",
+          "name": "Oversized Cotton Graphic T-Shirt - Black",
+          "image": "images/oversized-cotton-graphic-tshirt-black.jpg",
+          "brand": { "@type": "Brand", "name": "URBAN EDGE" },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "INR",
+            "price": "1499",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Relaxed Fit Printed T-Shirt - White",
+          "image": "images/relaxed-fit-printed-tshirt-white.jpg",
+          "brand": { "@type": "Brand", "name": "URBAN EDGE" },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "INR",
+            "price": "1299",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-dot"></div>
+          <span>URBAN EDGE</span>
+        </div>
+
+        <div class="search-bar" aria-label="Search products">
+          <span>🔍</span>
+          <input
+            type="text"
+            placeholder="Search for t-shirts, shirts, joggers..."
+            aria-label="Search products"
+          />
+        </div>
+
+        <div class="header-right">
+          <button class="pill" type="button">Login</button>
+          <button class="pill-primary" type="button">Cart (0)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="main-inner">
+        <!-- FILTERS -->
+        <aside aria-label="Filters">
+          <div class="filter-header">
+            <h2>Filters</h2>
+            <button class="pill" type="button">Clear all</button>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Category</div>
+            <div class="filter-options">
+              <label>
+                <input type="checkbox" checked />
+                T-Shirts
+              </label>
+              <label>
+                <input type="checkbox" />
+                Shirts
+              </label>
+              <label>
+                <input type="checkbox" />
+                Oversized
+              </label>
+              <label>
+                <input type="checkbox" />
+                Hoodies & Sweatshirts
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Price (₹)</div>
+            <div class="price-range">
+              <input type="number" placeholder="Min" aria-label="Minimum price" />
+              <input type="number" placeholder="Max" aria-label="Maximum price" />
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Size</div>
+            <div class="filter-options">
+              <label><input type="checkbox" /> S</label>
+              <label><input type="checkbox" checked /> M</label>
+              <label><input type="checkbox" /> L</label>
+              <label><input type="checkbox" /> XL</label>
+              <label><input type="checkbox" /> XXL</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Brand</div>
+            <div class="filter-options">
+              <label><input type="checkbox" checked /> Urban Edge</label>
+              <label><input type="checkbox" /> Streetline</label>
+              <label><input type="checkbox" /> Minimalist Co.</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Ratings</div>
+            <div class="filter-options">
+              <label><input type="checkbox" /> 4★ & above</label>
+              <label><input type="checkbox" /> 3★ & above</label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- PRODUCTS -->
+        <section aria-label="Product listing">
+          <div class="content-header">
+            <div class="breadcrumb">
+              <span>Home</span>
+              <span>Men</span>
+              <span>T-Shirts</span>
+            </div>
+
+            <h1>Men's Oversized T-Shirts</h1>
+            <p class="subheading">
+              Explore handpicked oversized fits in premium cotton blends — designed
+              for comfort and style.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <span class="results-count">Showing 8 of 120 products</span>
+              <span class="tag">Free shipping above ₹999</span>
+              <span class="tag tag-pill">Limited time offers</span>
+            </div>
+            <div class="toolbar-right">
+              <button class="pill" type="button">Filters</button>
+              <select class="select" aria-label="Sort products">
+                <option>Sort by: Popular</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid">
+            <!-- Product 1 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">Bestseller</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-cotton-graphic-tshirt-black.jpg"
+                  alt="Oversized black cotton graphic t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">URBAN EDGE</div>
+                <div class="product-title">
+                  Oversized Cotton Graphic T-Shirt - Black
+                </div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.5 ★</span>
+                  <span>1,234 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,499</span>
+                  <span class="mrp">₹2,199</span>
+                  <span class="discount">32% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">S</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                  <span class="size-pill">XL</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 30 Nov</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">New</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/relaxed-fit-printed-tshirt-white.jpg"
+                  alt="Relaxed fit printed white t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">URBAN EDGE</div>
+                <div class="product-title">
+                  Relaxed Fit Printed T-Shirt - White
+                </div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.2 ★</span>
+                  <span>842 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,299</span>
+                  <span class="mrp">₹1,899</span>
+                  <span class="discount">31% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                  <span class="size-pill">XL</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 29 Nov</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">Trending</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-drop-shoulder-tshirt-green.jpg"
+                  alt="Oversized green drop shoulder t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">STREETLINE</div>
+                <div class="product-title">
+                  Drop Shoulder Oversized T-Shirt - Olive Green
+                </div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.7 ★</span>
+                  <span>2,018 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,799</span>
+                  <span class="mrp">₹2,499</span>
+                  <span class="discount">28% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">S</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 27 Nov</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">Limited</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-colorblock-tshirt-blue.jpg"
+                  alt="Oversized colorblock blue t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">MINIMALIST CO.</div>
+                <div class="product-title">
+                  Colorblock Oversized T-Shirt - Blue & White
+                </div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.3 ★</span>
+                  <span>506 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,599</span>
+                  <span class="mrp">₹2,099</span>
+                  <span class="discount">24% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                  <span class="size-pill">XL</span>
+                  <span class="size-pill">XXL</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 1 Dec</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-typography-tshirt-brown.jpg"
+                  alt="Oversized typography t-shirt in brown for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">URBAN EDGE</div>
+                <div class="product-title">Typography Oversized Tee - Mocha</div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.1 ★</span>
+                  <span>312 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,249</span>
+                  <span class="mrp">₹1,799</span>
+                  <span class="discount">30% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">S</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 28 Nov</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">Combo</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-tshirt-pack-of-2.jpg"
+                  alt="Pack of two oversized t-shirts for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">STREETLINE</div>
+                <div class="product-title">
+                  Pack of 2 Oversized Tees - Black & Beige
+                </div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.6 ★</span>
+                  <span>1,102 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,999</span>
+                  <span class="mrp">₹2,899</span>
+                  <span class="discount">31% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                  <span class="size-pill">XL</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 2 Dec</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 7 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-striped-tshirt-navy.jpg"
+                  alt="Oversized navy striped t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">MINIMALIST CO.</div>
+                <div class="product-title">Striped Oversized Tee - Navy</div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.0 ★</span>
+                  <span>218 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,399</span>
+                  <span class="mrp">₹1,999</span>
+                  <span class="discount">30% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">S</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                  <span class="size-pill">XL</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 29 Nov</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 8 -->
+            <article class="product-card">
+              <div class="product-image-wrapper">
+                <span class="badge">Low stock</span>
+                <button class="wishlist" type="button" aria-label="Add to wishlist">
+                  ♥
+                </button>
+                <img
+                  src="images/oversized-washed-tshirt-grey.jpg"
+                  alt="Oversized washed grey t-shirt for men"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-info">
+                <div class="brand">URBAN EDGE</div>
+                <div class="product-title">Washed Oversized Tee - Charcoal</div>
+                <div class="rating-row">
+                  <span class="rating-badge">4.4 ★</span>
+                  <span>674 ratings</span>
+                </div>
+                <div class="price-row">
+                  <span class="price">₹1,549</span>
+                  <span class="mrp">₹2,199</span>
+                  <span class="discount">30% off</span>
+                </div>
+                <div class="size-row">
+                  <span>Sizes:</span>
+                  <span class="size-pill">M</span>
+                  <span class="size-pill">L</span>
+                </div>
+                <div class="add-row">
+                  <button class="btn-add" type="button">Add to cart</button>
+                  <div class="delivery">Delivery by 26 Nov</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2025 Urban Edge. Product Listing Page demo for Appscrip task.
+    </footer>
+  </div>
+</body>
+</html>
